@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dginbmqoum0do"]
+
+[sub_resource type="Shader" id="Shader_gradient"]
+code = "shader_type canvas_item;
+varying float glyph_x;
+
+void vertex() {
+	glyph_x = VERTEX.x;
+}
+
+void fragment() {
+	float blend = smoothstep(0.0, 100.0, glyph_x);
+	COLOR.rgb *= mix(vec3(1.0), vec3(0.82, 0.82, 1.0), blend);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Material_gradient"]
+shader = SubResource("Shader_gradient")
+
+[node name="DialogueSkipPrompt" type="Control" unique_id=1836179436]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -124.0
+offset_top = -46.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Prompt" type="Label" parent="." unique_id=2038773442]
+material = SubResource("Material_gradient")
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.67106247, 0.6553825, 0.64364284, 0.8392157)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "Press \"J\" to skip"
+
+[node name="Holding" type="Label" parent="." unique_id=954559749]
+visible = false
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "skipping..."
+horizontal_alignment = 2
